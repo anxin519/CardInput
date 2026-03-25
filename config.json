@@ -1,0 +1,121 @@
+{
+    "_comment": "字段说明: type=card 读身份证数据 | type=static 固定值 | type=now 当前时间",
+    "_format_comment": [
+        "type=card 的 format（身份证日期字段 yyyymmdd 转换）:",
+        "  %Y-%m-%d     -> 1988-11-18",
+        "  %Y/%m/%d     -> 1988/11/18",
+        "  %Y年%m月%d日  -> 1988年11月18日",
+        "  留空          -> 原始值 19881118",
+        "type=now 的 format（当前时间，Python strftime 格式）:",
+        "  %Y-%m-%d %H:%M:%S  -> 2024-01-01 12:00:00",
+        "  %Y-%m-%d           -> 2024-01-01",
+        "  %H:%M:%S           -> 12:00:00",
+        "  %Y%m%d%H%M%S       -> 20240101120000",
+        "  %s                 -> Unix 时间戳（秒）",
+        "type=static 的 value: 任意固定字符串，如 胸部、男、汉",
+        "input_type: text(默认) | skip(只跳过) | select(下拉框) | date_split(日期分三段)"
+    ],
+    "_mode_comment": "mode: input=文本框输入模式 | worklist=DICOM Worklist模式",
+    "mode": "worklist",
+    "_reader_comment": "reader: 读卡器品牌，可选值见 readers.json，右键菜单也可切换",
+    "reader": "精伦",
+    "port": 18889,
+    "switch_key": "tab",
+    "interval": 0.2,
+    "wait_time": 5,
+    "beep": false,
+    "syncard_path": "D:\\Program Files\\XZX_WEBAPI\\SynCard.exe",
+    "_worklist_comment": "以下配置仅 mode=worklist 时生效",
+    "worklist": {
+        "_brand_comment": "brand_preset 可选值见 brands.json，右键菜单也可切换",
+        "brand_preset": "通用",
+        "modality_aliases": ["DR", "DX", "CR"],
+        "_ae_comment": "ae_title: 本机 SCP 对外的 AE Title，DR 设备查询时需填写此值作为目标",
+        "ae_title": "WDWORKLIST",
+        "_port_comment": "dicom_port: SCP 监听端口，104 需管理员权限，推荐用 11112",
+        "dicom_port": 11112,
+        "procedure_description": "DR摄影",
+        "referring_physician": "",
+        "ttl_minutes": 30,
+        "accession_mode": "timestamp",
+        "accession_prefix": "ABC",
+        "accession_start": 10000
+    },
+    "fields": [
+        {
+            "type": "card",
+            "key": "name",
+            "label": "姓名",
+            "send": true
+        },
+        {
+            "type": "card",
+            "key": "sex",
+            "label": "性别",
+            "send": true
+        },
+        {
+            "type": "card",
+            "key": "nation",
+            "label": "民族",
+            "send": false
+        },
+        {
+            "type": "card",
+            "key": "born",
+            "label": "出生日期",
+            "send": true,
+            "format": "%Y-%m-%d"
+        },
+        {
+            "type": "card",
+            "key": "address",
+            "label": "住址",
+            "send": true
+        },
+        {
+            "type": "card",
+            "key": "cardno",
+            "label": "身份证号",
+            "send": true
+        },
+        {
+            "type": "card",
+            "key": "userlifeb",
+            "label": "有效期始",
+            "send": false,
+            "format": "%Y-%m-%d"
+        },
+        {
+            "type": "card",
+            "key": "userlifee",
+            "label": "有效期止",
+            "send": false,
+            "format": "%Y-%m-%d"
+        },
+        {
+            "type": "card",
+            "key": "police",
+            "label": "签发机关",
+            "send": false
+        },
+        {
+            "type": "static",
+            "value": "胸部",
+            "label": "检查部位",
+            "send": false
+        },
+        {
+            "type": "now",
+            "format": "%Y-%m-%d %H:%M:%S",
+            "label": "登记时间",
+            "send": false
+        },
+        {
+            "type": "now",
+            "format": "%s",
+            "label": "时间戳",
+            "send": true
+        }
+    ]
+}

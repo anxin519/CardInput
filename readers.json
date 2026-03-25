@@ -1,0 +1,181 @@
+{
+    "_comment": [
+        "身份证读卡器预设配置，可自由增加",
+        "字段说明：",
+        "  port          : 读卡器 HTTP API 监听端口",
+        "  api_path      : 读卡接口路径",
+        "  version_path  : 检测连通性的接口路径，留空则用 api_path 探测",
+        "  method        : 请求方式 get / post",
+        "  params        : GET 请求附加参数",
+        "  body          : POST 请求 JSON body",
+        "  success_field : 判断成功的字段路径，用.分隔，如 resultFlag 或 code",
+        "  success_value : 成功时该字段的值（字符串或数字均可）",
+        "  map           : 字段映射，将原始字段名映射为内部统一字段名",
+        "                  内部字段: name sex born cardno address nation police userlifeb userlifee",
+        "  sex_map       : 性别值映射为 男/女，如 {\"1\":\"男\",\"2\":\"女\",\"M\":\"男\",\"F\":\"女\"}",
+        "  nested        : 数据嵌套路径，如 resultContent 表示从 resp[resultContent] 取字段",
+        "  beep_path     : 蜂鸣接口路径，留空表示不支持",
+        "  wait_param    : 长轮询等待时间参数名，留空表示短轮询",
+        "  poll_interval : 短轮询间隔秒数（wait_param 为空时生效）"
+    ],
+
+    "新中新": {
+        "_note": "新中新 WebAPI，最常见，医院标配",
+        "port": 8989,
+        "api_path": "/api/ReadMsg",
+        "version_path": "/api/Version",
+        "method": "get",
+        "params": {"NoPhoto": 1},
+        "wait_param": "waitTime",
+        "success_field": "code",
+        "success_value": "0",
+        "nested": "",
+        "map": {
+            "name": "name",
+            "sex": "sex",
+            "born": "born",
+            "cardno": "cardno",
+            "address": "address",
+            "nation": "nation",
+            "police": "police",
+            "userlifeb": "userlifeb",
+            "userlifee": "userlifee"
+        },
+        "sex_map": {},
+        "beep_path": "/api/Beep"
+    },
+
+    "精伦": {
+        "_note": "精伦电子 iD100/iD500 系列",
+        "port": 18889,
+        "api_path": "/api/readCard",
+        "version_path": "/api/readCard",
+        "method": "get",
+        "params": {},
+        "wait_param": "",
+        "poll_interval": 1,
+        "success_field": "resultFlag",
+        "success_value": 0,
+        "nested": "resultContent",
+        "map": {
+            "name": "partyName",
+            "sex": "gender",
+            "born": "bornDay",
+            "cardno": "certNumber",
+            "address": "certAddress",
+            "nation": "nation",
+            "police": "certOrg",
+            "userlifeb": "effDate",
+            "userlifee": "expDate"
+        },
+        "sex_map": {"1": "男", "2": "女"},
+        "beep_path": ""
+    },
+
+    "华视": {
+        "_note": "华视电子 CVR-100U/CVR-200 系列，WebAPI 模式【接口参数待实机验证，如字段不符请按实际修改】",
+        "port": 9090,
+        "api_path": "/readcard",
+        "version_path": "/getver",
+        "method": "get",
+        "params": {"type": 1},
+        "wait_param": "",
+        "poll_interval": 1,
+        "success_field": "ret",
+        "success_value": 0,
+        "nested": "data",
+        "map": {
+            "name": "name",
+            "sex": "sex",
+            "born": "birth",
+            "cardno": "id",
+            "address": "address",
+            "nation": "nation",
+            "police": "sign_org",
+            "userlifeb": "valid_start",
+            "userlifee": "valid_end"
+        },
+        "sex_map": {"1": "男", "2": "女"},
+        "beep_path": ""
+    },
+
+    "德卡": {
+        "_note": "德卡 D3/D8 系列 HTTP 接口【接口参数待实机验证，如字段不符请按实际修改】",
+        "port": 8080,
+        "api_path": "/api/card/read",
+        "version_path": "/api/version",
+        "method": "get",
+        "params": {},
+        "wait_param": "",
+        "poll_interval": 1,
+        "success_field": "code",
+        "success_value": 0,
+        "nested": "data",
+        "map": {
+            "name": "name",
+            "sex": "sex",
+            "born": "birthday",
+            "cardno": "idcard",
+            "address": "address",
+            "nation": "nation",
+            "police": "authority",
+            "userlifeb": "startDate",
+            "userlifee": "endDate"
+        },
+        "sex_map": {"1": "男", "2": "女"},
+        "beep_path": ""
+    },
+
+    "中控": {
+        "_note": "中控智慧 ZKTeco 身份证读卡器 HTTP 模式【接口参数待实机验证，如字段不符请按实际修改】",
+        "port": 8088,
+        "api_path": "/api/readIdCard",
+        "version_path": "/api/getVersion",
+        "method": "get",
+        "params": {},
+        "wait_param": "",
+        "poll_interval": 1,
+        "success_field": "errorCode",
+        "success_value": 0,
+        "nested": "data",
+        "map": {
+            "name": "name",
+            "sex": "gender",
+            "born": "birthday",
+            "cardno": "idNo",
+            "address": "address",
+            "nation": "nation",
+            "police": "issuedBy",
+            "userlifeb": "validDateStart",
+            "userlifee": "validDateEnd"
+        },
+        "sex_map": {"1": "男", "2": "女"},
+        "beep_path": ""
+    },
+
+    "_新增读卡器示例（复制此块，去掉下划线前缀，修改参数）": {
+        "port": 8080,
+        "api_path": "/api/read",
+        "version_path": "/api/version",
+        "method": "get",
+        "params": {},
+        "wait_param": "",
+        "poll_interval": 1,
+        "success_field": "code",
+        "success_value": 0,
+        "nested": "",
+        "map": {
+            "name": "name",
+            "sex": "sex",
+            "born": "born",
+            "cardno": "cardno",
+            "address": "address",
+            "nation": "nation",
+            "police": "police",
+            "userlifeb": "userlifeb",
+            "userlifee": "userlifee"
+        },
+        "sex_map": {},
+        "beep_path": ""
+    }
+}

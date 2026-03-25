@@ -1,0 +1,30 @@
+# 打包产物
+dist/
+build/
+*.spec
+
+# Python 缓存
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# 日志（本地数据，不上传）
+logs/
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 系统文件
+Thumbs.db
+Desktop.ini
+ehthumbs.db
+
+# 本地配置覆盖（如有敏感信息）
+config.local.json
+
+# PyInstaller 临时文件
+*.manifest

@@ -1,0 +1,84 @@
+{
+    "_comment": [
+        "DR 品牌 Worklist 预设配置，可自由增加品牌",
+        "字段说明（ae_title 和 dicom_port 已移至 config.json worklist 节统一配置）：",
+        "  modality_aliases      : 同一患者为每种 Modality 各生成一条记录，DR/DX/CR 设备均可查到",
+        "  charset               : 字符集，GB18030 用 ISO_IR 58，Latin 用 ISO_IR 6",
+        "  patient_id_tag        : PatientID 取身份证哪个字段，通常填 cardno",
+        "  procedure_description : 检查描述，如 DR摄影、胸部正位 等",
+        "  referring_physician   : 申请医生，留空即可",
+        "  station_ae            : 填入 Dataset 的 ScheduledStationAETitle，仅作数据填充，不做过滤"
+    ],
+
+    "通用": {
+        "modality_aliases": ["DR", "DX", "CR"],
+        "charset": "ISO_IR 58",
+        "patient_id_tag": "cardno",
+        "procedure_description": "DR摄影",
+        "referring_physician": "",
+        "station_ae": ""
+    },
+
+    "万东": {
+        "modality_aliases": ["DR", "DX"],
+        "charset": "ISO_IR 58",
+        "patient_id_tag": "cardno",
+        "procedure_description": "DR摄影",
+        "referring_physician": "",
+        "station_ae": ""
+    },
+
+    "深图": {
+        "modality_aliases": ["DR"],
+        "charset": "ISO_IR 58",
+        "patient_id_tag": "cardno",
+        "procedure_description": "DR摄影",
+        "referring_physician": "",
+        "station_ae": ""
+    },
+
+    "开普": {
+        "modality_aliases": ["DR", "DX"],
+        "charset": "ISO_IR 58",
+        "patient_id_tag": "cardno",
+        "procedure_description": "DR摄影",
+        "referring_physician": "",
+        "station_ae": ""
+    },
+
+    "联影": {
+        "modality_aliases": ["DR"],
+        "charset": "ISO_IR 58",
+        "patient_id_tag": "cardno",
+        "procedure_description": "DR摄影",
+        "referring_physician": "",
+        "station_ae": ""
+    },
+
+    "GE": {
+        "modality_aliases": ["DX", "DR"],
+        "charset": "ISO_IR 6",
+        "patient_id_tag": "cardno",
+        "procedure_description": "DR摄影",
+        "referring_physician": "",
+        "station_ae": ""
+    },
+
+    "锐珂": {
+        "modality_aliases": ["CR", "DR"],
+        "charset": "ISO_IR 58",
+        "patient_id_tag": "cardno",
+        "procedure_description": "CR摄影",
+        "referring_physician": "",
+        "station_ae": ""
+    },
+
+    "_新增品牌示例（复制此块，去掉下划线前缀，修改参数）": {
+        "modality_aliases": ["DR"],
+        "charset": "ISO_IR 58",
+        "patient_id_tag": "cardno",
+        "procedure_description": "DR摄影",
+        "referring_physician": "",
+        "station_ae": ""
+    }
+}

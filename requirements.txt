@@ -1,0 +1,13 @@
+# Win7 SP1 32位运行环境（Python 3.8.10 32位打包）
+# 安装命令: C:\Python38-32\python.exe -m pip install -r requirements.txt
+
+pillow==10.4.0
+pyautogui==0.9.54
+pyperclip==1.11.0
+pystray==0.19.5
+requests==2.32.4
+pynetdicom==1.5.7
+pydicom==2.4.4
+
+# 打包工具（仅打包机需要，4.10 是支持 Win7 的最后版本）
+pyinstaller==4.10
